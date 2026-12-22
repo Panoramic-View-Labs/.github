@@ -1,6 +1,6 @@
 # Panoramic View Labs
 
-**Panoramic View Labs (`PVL`)** centralizes the concepts-first specifications, native OpenTelemetry semantic conventions, Draft 2020-12 JSON Schemas, thin language adapters, and verification tooling behind **Panoramic View** (built by [Mike Hall / `@just3ws`](https://github.com/just3ws)).
+**Panoramic View Labs (`PVL`, pronounced *"Pavel"*—also our specialist system-cartography agent persona on `zdots`)** centralizes the concepts-first specifications, native OpenTelemetry semantic conventions, Draft 2020-12 JSON Schemas, thin language adapters, and verification tooling behind **Panoramic View** (built by [Mike Hall / `@just3ws`](https://github.com/just3ws)).
 
 **[Documentation Portal](https://panoramicviewlabs.github.io/)** · **[Live Portable Viewer](https://panoramicviewlabs.github.io/viewer/)** · **[4-Stage Proof & Teaching Lab](https://github.com/panoramicviewlabs/spec/tree/main/examples/proof-lab)**
 
@@ -19,4 +19,5 @@
 1. **Concepts first, native OTel & stdlib second**: Standard `panoramic.*` span attributes project directly via `panoramic otel-project` even when teams import zero custom PVL libraries.
 2. **Ephemeral vs. durable separation**: OpenTelemetry carries live traces (`127.0.0.1:4318`); `panoramic.*` binds durable journey identity (`journey_id`, `run_id`, `correlation_id`) across queues and cold storage.
 3. **Cohort & cardinality discipline**: Synthetic and fault-injection runs stay isolated under `cohort=control`; high-cardinality IDs never pollute metric labels.
-4. **Rooted in real systems**: Forged across [just3ws.com / SCMC / Geekfest@OMF & OTel WG](https://www.just3ws.com/2026/12/22/from-runtime-logs-and-aop-to-panoramic-view-labs.html), [`just3ws/zdots`](https://github.com/just3ws/zdots), [`media-pipeline`](https://github.com/just3ws/media-pipeline), and [Phalanx Duel](https://phalanxduel.com/panoramic-orbit/).
+4. **Deterministic systems from non-deterministic tools**: Grounded in the September 2026 SCMC Phalanx Duel talk (*Make the Rules Legible*) and [dehum](https://github.com/just3ws/dehum), where bounded AI agents (**Pavel**) explore while Z3 proofs, schemas, and replay hashes enforce determinism.
+5. **Rooted in real systems**: Forged across [just3ws.com / SCMC / Geekfest@OMF & OTel WG](https://www.just3ws.com/2026/12/22/from-runtime-logs-and-aop-to-panoramic-view-labs.html), [`just3ws/zdots`](https://github.com/just3ws/zdots), [`media-pipeline`](https://github.com/just3ws/media-pipeline), and [Phalanx Duel](https://phalanxduel.com/panoramic-orbit/).
