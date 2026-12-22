@@ -1,20 +1,22 @@
 # Panoramic View Labs
 
-**Panoramic View Labs (`PVL`)** centralizes the portable specifications, OpenTelemetry-inspired open semantics, thin language adapters, SQL schema contracts, and verification/visualization tooling behind **Panoramic View**—a system-cartography and permanent process-instrumentation methodology.
+**Panoramic View Labs (`PVL`)** centralizes the concepts-first specifications, native OpenTelemetry semantic conventions, Draft 2020-12 JSON Schemas, thin language adapters, and verification tooling behind **Panoramic View** (built by [Mike Hall / `@just3ws`](https://github.com/just3ws)).
 
-## Architecture
+**[Documentation Portal](https://panoramicviewlabs.github.io/)** · **[Live Portable Viewer](https://panoramicviewlabs.github.io/viewer/)** · **[4-Stage Proof & Teaching Lab](https://github.com/panoramicviewlabs/spec/tree/main/examples/proof-lab)**
 
-- **[`spec`](https://github.com/panoramicviewlabs/spec)** — OpenTelemetry-inspired `panoramic.*` semantic conventions, JSON Schemas (`panoramic.event.v1`, `panoramic.catalog.v1`, `panoramic.proof.v1`, `panoramic.gate.v1`), `Gates and Waits` model, and agent skill definitions.
-- **[`panoramic-go`](https://github.com/panoramicviewlabs/panoramic-go)** — Thin Go SDK (`context.Context`, `slog`, OTel/JSONL, HTTP/WebSocket propagation) and the `panoramic` CLI binary (shell emitters, Z3/D2 proof & diagram verification, catalog anchor audit, `Gates and Waits`).
-- **[`panoramic-ts`](https://github.com/panoramicviewlabs/panoramic-ts)** — Thin TypeScript / Node.js adapters (`@panoramicviewlabs/core`, `@panoramicviewlabs/otel`, `@panoramicviewlabs/jsonl`) and the portable 4D/waterfall viewer.
-- **[`panoramic-rb`](https://github.com/panoramicviewlabs/panoramic-rb)** — Thin Ruby gem (`panoramic_view`) and Rails adapter (`panoramic_view-rails`) for flow registries, append-only boundary events, cohort-isolated calibration, and SLO evaluation.
-- **[`panoramic-py`](https://github.com/panoramicviewlabs/panoramic-py)** — Thin Python 3.11+ `contextvars`, OTel/JSONL sink, and `subprocess_env()` propagation package.
-- **[`panoramic-pg`](https://github.com/panoramicviewlabs/panoramic-pg)** — PostgreSQL schema contract: append-only evidence tables, `BEFORE UPDATE OR DELETE` immutability triggers, `Gates and Waits` waterfall and percentile SQL views, and schema-cartography audit queries.
-- **[`panoramicviewlabs.github.io`](https://github.com/panoramicviewlabs/panoramicviewlabs.github.io)** — Public documentation portal and field guide.
+## Architecture & Repositories
 
-## Design Principles
+- **[`spec`](https://github.com/panoramicviewlabs/spec)** — OpenTelemetry-inspired `panoramic.*` semantic conventions (`semconv/panoramic.yaml`), Draft 2020-12 JSON Schemas (`event.v1`, `gate.v1`, `catalog.v1`, `proof.v1`, `slo.v1`), container-free polyglot showcase (`make showcase`), and the [4-Stage Proof & Teaching Lab](https://github.com/panoramicviewlabs/spec/tree/main/examples/proof-lab) (`make proof-lab`).
+- **[`panoramic-go`](https://github.com/panoramicviewlabs/panoramic-go)** — Thin Go SDK (`context.Context`, `slog`, OTel/JSONL) and `panoramic` CLI (`emit`, `gates stamp`, `otel-project`, `ingest-pg -otlp`, `verify z3|diagrams|catalog`).
+- **[`panoramic-ts`](https://github.com/panoramicviewlabs/panoramic-ts)** — Thin TypeScript / Node.js adapters (`@panoramicviewlabs/core`, `@panoramicviewlabs/otel`, `@panoramicviewlabs/jsonl`) and `@panoramicviewlabs/core/ui` portable viewer.
+- **[`panoramic-rb`](https://github.com/panoramicviewlabs/panoramic-rb)** — Thin Ruby gem (`panoramic_view`) and Rails adapter (`panoramic_view-rails`) for flow registries, append-only boundary events, cohort calibration, and SLO checks.
+- **[`panoramic-py`](https://github.com/panoramicviewlabs/panoramic-py)** — Thin Python 3.11+ `contextvars`, OTel/JSONL sink, and `subprocess_env()` handoff package (`panoramic-view`).
+- **[`panoramic-pg`](https://github.com/panoramicviewlabs/panoramic-pg)** — PostgreSQL schema contract (`runs`, `observations`, `boundary_events`, `correlations`, `gate_stamps`), immutability triggers, and analytical views (`v_run_waterfall`, `v_cohort_calibration`, `v_boundary_pairs`, `v_gates_and_waits`, `v_cartography_fk_audit`).
+- **[`panoramicviewlabs.github.io`](https://github.com/panoramicviewlabs/panoramicviewlabs.github.io)** — Public portal, semantic conventions reference, field synthesis, and interactive browser viewer.
 
-1. **Thinnest possible abstraction** over industry standards (OpenTelemetry, JSONL, PostgreSQL, Z3, D2).
-2. **Ephemeral vs. durable separation**: OTel carries live distributed traces; `panoramic.*` attributes preserve durable workflow/business identity (`journey_id`, `run_id`, `correlation_id`) across async queues and cold storage.
-3. **Strict cardinality & cohort hygiene**: High-cardinality IDs never enter metric/alert labels; `control` runs never mix into `operational` calibration baselines.
-4. **System cartography & formal verification**: Code, schema, diagrams, and Z3 proofs stay bound to audited revisions.
+## Principles & Lineage
+
+1. **Concepts first, native OTel & stdlib second**: Standard `panoramic.*` span attributes project directly via `panoramic otel-project` even when teams import zero custom PVL libraries.
+2. **Ephemeral vs. durable separation**: OpenTelemetry carries live traces (`127.0.0.1:4318`); `panoramic.*` binds durable journey identity (`journey_id`, `run_id`, `correlation_id`) across queues and cold storage.
+3. **Cohort & cardinality discipline**: Synthetic and fault-injection runs stay isolated under `cohort=control`; high-cardinality IDs never pollute metric labels.
+4. **Rooted in real systems**: Forged across [just3ws.com / SCMC / Geekfest@OMF & OTel WG](https://www.just3ws.com/2026/12/22/from-runtime-logs-and-aop-to-panoramic-view-labs.html), [`just3ws/zdots`](https://github.com/just3ws/zdots), [`media-pipeline`](https://github.com/just3ws/media-pipeline), and [Phalanx Duel](https://phalanxduel.com/panoramic-orbit/).
