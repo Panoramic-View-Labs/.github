@@ -4,13 +4,13 @@
 
 ## Architecture
 
-- **[`spec`](https://github.com/Panoramic-View-Labs/spec)** — OpenTelemetry-inspired `panoramic.*` semantic conventions, JSON Schemas (`panoramic.event.v1`, `panoramic.catalog.v1`, `panoramic.proof.v1`, `panoramic.gate.v1`), `Gates and Waits` model, and agent skill definitions.
-- **[`panoramic-go`](https://github.com/Panoramic-View-Labs/panoramic-go)** — Thin Go SDK (`context.Context`, `slog`, OTel/JSONL, HTTP/WebSocket propagation) and the `panoramic` CLI binary (shell emitters, Z3/D2 proof & diagram verification, catalog anchor audit, `Gates and Waits`).
-- **[`panoramic-ts`](https://github.com/Panoramic-View-Labs/panoramic-ts)** — Thin TypeScript / Node.js adapters (`@panoramic-view/core`, `@panoramic-view/otel`, `@panoramic-view/jsonl`) and the portable 4D/waterfall viewer.
-- **[`panoramic-rb`](https://github.com/Panoramic-View-Labs/panoramic-rb)** — Thin Ruby gem (`panoramic_view`) and Rails adapter (`panoramic_view-rails`) for flow registries, append-only boundary events, cohort-isolated calibration, and SLO evaluation.
-- **[`panoramic-py`](https://github.com/Panoramic-View-Labs/panoramic-py)** — Thin Python 3.11+ `contextvars`, OTel/JSONL sink, and `subprocess_env()` propagation package.
-- **[`panoramic-pg`](https://github.com/Panoramic-View-Labs/panoramic-pg)** — PostgreSQL schema contract: append-only evidence tables, `BEFORE UPDATE OR DELETE` immutability triggers, `Gates and Waits` waterfall and percentile SQL views, and schema-cartography audit queries.
-- **[`panoramic-view-labs.github.io`](https://github.com/Panoramic-View-Labs/panoramic-view-labs.github.io)** — Public documentation portal and field guide.
+- **[`spec`](https://github.com/panoramicviewlabs/spec)** — OpenTelemetry-inspired `panoramic.*` semantic conventions, JSON Schemas (`panoramic.event.v1`, `panoramic.catalog.v1`, `panoramic.proof.v1`, `panoramic.gate.v1`), `Gates and Waits` model, and agent skill definitions.
+- **[`panoramic-go`](https://github.com/panoramicviewlabs/panoramic-go)** — Thin Go SDK (`context.Context`, `slog`, OTel/JSONL, HTTP/WebSocket propagation) and the `panoramic` CLI binary (shell emitters, Z3/D2 proof & diagram verification, catalog anchor audit, `Gates and Waits`).
+- **[`panoramic-ts`](https://github.com/panoramicviewlabs/panoramic-ts)** — Thin TypeScript / Node.js adapters (`@panoramicviewlabs/core`, `@panoramicviewlabs/otel`, `@panoramicviewlabs/jsonl`) and the portable 4D/waterfall viewer.
+- **[`panoramic-rb`](https://github.com/panoramicviewlabs/panoramic-rb)** — Thin Ruby gem (`panoramic_view`) and Rails adapter (`panoramic_view-rails`) for flow registries, append-only boundary events, cohort-isolated calibration, and SLO evaluation.
+- **[`panoramic-py`](https://github.com/panoramicviewlabs/panoramic-py)** — Thin Python 3.11+ `contextvars`, OTel/JSONL sink, and `subprocess_env()` propagation package.
+- **[`panoramic-pg`](https://github.com/panoramicviewlabs/panoramic-pg)** — PostgreSQL schema contract: append-only evidence tables, `BEFORE UPDATE OR DELETE` immutability triggers, `Gates and Waits` waterfall and percentile SQL views, and schema-cartography audit queries.
+- **[`panoramicviewlabs.github.io`](https://github.com/panoramicviewlabs/panoramicviewlabs.github.io)** — Public documentation portal and field guide.
 
 ## Design Principles
 
